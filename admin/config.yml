@@ -1,9 +1,6 @@
 backend:
-  name: github
-  repo: reinttebot/myblog
+  name: git-gateway
   branch: main
-  base_url: https://api.github.com
-  auth_endpoint: login/oauth/authorize
 
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
