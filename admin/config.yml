@@ -1,0 +1,27 @@
+backend:
+  name: github
+  repo: reinttebot/myblog
+  branch: main
+  base_url: https://api.github.com
+  auth_endpoint: login/oauth/authorize
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "site_content"
+    label: "Blog Content"
+    files:
+      - file: "content/posts.json"
+        label: "Posts & Photos"
+        name: "posts_data"
+        fields:
+          - label: "Posts List"
+            name: "posts"
+            widget: "list"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Date", name: "date", widget: "datetime"}
+              - {label: "Type", name: "type", widget: "select", options: ["writing", "photo"]}
+              - {label: "Image URL or Upload", name: "image", widget: "image", required: false}
+              - {label: "Content / Description", name: "content", widget: "markdown", required: false}
